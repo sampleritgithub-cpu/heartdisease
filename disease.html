@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Disease Detection</title>
+</head>
+<body>
+    <h1>Heart Disease Detection</h1>
+
+    <!-- Upload form -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="file" required>
+        <br>
+        <input type="submit" value="Predict">
+    </form>
+
+    <!-- Display prediction result -->
+    {% if result %}
+        <h2>Prediction Result: {{ result }}</h2>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>  <!-- ✅ Back to home button -->
+</body>
+</html>

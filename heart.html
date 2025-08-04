@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Disease Prediction</title>
+</head>
+<body>
+    <h1>Heart Disease Prediction</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        Age: <input type="text" name="age"><br>
+        Sex: <input type="text" name="sex"><br>
+        CP: <input type="text" name="cp"><br>
+        Trestbps: <input type="text" name="trestbps"><br>
+        Chol: <input type="text" name="chol"><br>
+        FBS: <input type="text" name="fbs"><br>
+        Restecg: <input type="text" name="restecg"><br>
+        Thalach: <input type="text" name="thalach"><br>
+        Exang: <input type="text" name="exang"><br>
+        Oldpeak: <input type="text" name="oldpeak"><br>
+        Slope: <input type="text" name="slope"><br>
+        CA: <input type="text" name="ca"><br>
+        Thal: <input type="text" name="thal"><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not None %}
+        <h2>Prediction: {{ prediction }}</h2>
+        {% if prediction == 1 %}
+            <p style="color:red;">Heart Disease Detected</p>
+        {% else %}
+            <p style="color:green;">No Heart Disease</p>
+        {% endif %}
+    {% endif %}
+
+    <p>
+        <a href="{% url 'home' %}">Back to Home</a> <!-- ✅ Added back to home -->
+    </p>
+
+    <p>
+        <a href="{% url 'logout' %}">Logout</a>
+    </p>
+</body>
+</html>
